@@ -40,6 +40,7 @@ copy_src ${SDK}/source/ti/drivers ${OUT}/source/ti/
 copy_src ${SDK}/source/ti/log ${OUT}/source/ti/
 copy_src ${SDK}/source/ti/devices/DeviceFamily.h ${OUT}/source/ti/devices/
 copy_src ${SDK}/source/ti/devices/cc13x2x7_cc26x2x7 ${OUT}/source/ti/devices/
+copy_src ${SDK}/source/ti/devices/cc13x4_cc26x4 ${OUT}/source/ti/devices/
 ```
 
 Then re-apply the Zephyr-specific changes. Look for the `Zephyr` keyword
