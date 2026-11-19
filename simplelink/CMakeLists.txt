@@ -58,37 +58,6 @@ if(CONFIG_HAS_CC3220SDK)
       PROPERTIES COMPILE_FLAGS -Wno-incompatible-pointer-types) # driver.c warns on incompatible-pointer-types
   endif()
 
-elseif(CONFIG_HAS_CC13X2_CC26X2_SDK)
-  add_subdirectory(source/ti/devices)
-
-  if(CONFIG_SOC_CC1312R OR CONFIG_SOC_CC1352R OR CONFIG_SOC_CC1352P)
-    zephyr_compile_definitions(DeviceFamily_CC13X2 ${COMPILER})
-  elseif(CONFIG_SOC_CC2652R OR CONFIG_SOC_CC2652P)
-    zephyr_compile_definitions(DeviceFamily_CC26X2 ${COMPILER})
-  endif()
-
-  zephyr_include_directories(
-    .
-    source
-    )
-
-  zephyr_library()
-  zephyr_library_compile_definitions(${COMPILER})
-  zephyr_library_sources(
-    source/ti/drivers/power/PowerCC26X2.c
-    source/ti/drivers/power/PowerCC26X2_calibrateRCOSC.c
-    source/ti/drivers/utils/List.c
-    source/ti/drivers/rf/RFCC26X2_multiMode.c
-    source/ti/drivers/temperature/TemperatureCC26X2.c
-
-    kernel/zephyr/dpl/config.c
-    kernel/zephyr/dpl/ClockP_zephyr.c
-    kernel/zephyr/dpl/HwiP_zephyr.c
-    kernel/zephyr/dpl/SwiP_zephyr.c
-    kernel/zephyr/dpl/SemaphoreP_zephyr.c
-    kernel/zephyr/dpl/QueueP_zephyr.c
-    )
-
 elseif(CONFIG_HAS_MSP432P4XXSDK)
   add_subdirectory(source/ti/devices)
 
