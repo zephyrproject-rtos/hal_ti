@@ -39,13 +39,15 @@ mkdir -p ${OUT}/source/ti/devices
 copy_src ${SDK}/source/ti/drivers ${OUT}/source/ti/
 copy_src ${SDK}/source/ti/log ${OUT}/source/ti/
 copy_src ${SDK}/source/ti/devices/DeviceFamily.h ${OUT}/source/ti/devices/
+copy_src ${SDK}/source/ti/devices/cc13x2_cc26x2 ${OUT}/source/ti/devices/
 copy_src ${SDK}/source/ti/devices/cc13x2x7_cc26x2x7 ${OUT}/source/ti/devices/
 ```
 
 Then re-apply the Zephyr-specific changes. Look for the `Zephyr` keyword
 in `git diff` and restore those changes:
 
-- `source/ti/devices/cc13x2x7_cc26x2x7/startup_files/ccfg.c`: include
+- `source/ti/devices/cc13x2_cc26x2/startup_files/ccfg.c` and
+  `source/ti/devices/cc13x2x7_cc26x2x7/startup_files/ccfg.c`: include
   `<zephyr/linker/sections.h>` and put `__ccfg` in `__ti_ccfg_section`.
 - `source/ti/drivers/power/PowerCC26X2.c`: send power constraint
   set/release to Zephyr's `pm_policy_state_lock_get/put()`, and keep
