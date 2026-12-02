@@ -33,6 +33,7 @@
 add_subdirectory(source/ti/devices)
 add_subdirectory(source/ti/boards)
 add_subdirectory(source/ti/log)
+add_subdirectory(source/ti/radio_phys)
 
 include(${CMAKE_CURRENT_LIST_DIR}/CMakeSources.cmake)
 
