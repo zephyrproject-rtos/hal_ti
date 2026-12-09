@@ -16,8 +16,12 @@ Specifically, the following components have been used:
 
 The folder-structure herein reflects the folder-structure in the
 Simplelink SDK. All files required to support Zephyr have been copied
-manually from the Simplelink SDK, with the exception of DPL files under
-`kernel/zephyr/dpl`, which are original and maintained in this repository.
+manually from the Simplelink SDK.
+
+The Zephyr integration (build files, linker fragments and the DPL port)
+is maintained in the Zephyr tree under `modules/hal_ti/simplelink_lpf3`.
+Adding, removing or renaming source files here requires a matching
+change there.
 
 When updating to a new SDK, a comparison of the files in the 'devices'
 and 'drivers' directories should be performed to pick up any new changes.
