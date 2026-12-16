@@ -51,6 +51,9 @@ in `git diff` and restore those changes:
   set/release to Zephyr's `pm_policy_state_lock_get/put()`, and keep
   interrupts disabled after `Power_sleep()` returns (comment out
   `CPUcpsie()`).
+- `source/ti/drivers/dpl/ClockP.h`: define the Zephyr `ClockP_Obj` and
+  derive `ClockP_STRUCT_SIZE` and the alignment of `ClockP_Struct` from
+  it.
 
 Finally, update the version above and check for new or changed files that
 `CMakeLists.txt` needs.
