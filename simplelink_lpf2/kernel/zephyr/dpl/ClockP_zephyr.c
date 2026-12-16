@@ -9,19 +9,6 @@
 
 #define CLOCKP_TICK_PERIOD (USEC_PER_SEC / CONFIG_SYS_CLOCK_TICKS_PER_SEC);
 
-/* 
- * ClockP_STRUCT_SIZE in ClockP.h must be updated to match the size of this
- * struct
- */
-typedef struct _ClockP_Obj {
-	struct k_timer timer;
-	ClockP_Fxn clock_fxn;
-	uintptr_t arg;
-	uint32_t timeout; /* in sys clock uptime ticks */
-	uint32_t period; /* in sys clock uptime ticks */
-	bool active;
-} ClockP_Obj;
-
 static ClockP_Params ClockP_defaultParams = {
     .startFlag = false,
     .period = 0,
