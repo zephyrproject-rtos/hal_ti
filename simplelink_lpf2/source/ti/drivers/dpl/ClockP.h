@@ -58,9 +58,19 @@
 #include <stdbool.h>
 #include <stddef.h>
 
+#ifdef __ZEPHYR__
+#include <zephyr/kernel.h>
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/*!
+ *  @brief  Prototype for a ClockP callback function.
+ */
+typedef void (*ClockP_Fxn)(uintptr_t arg);
+
 /*!
  *  @brief    Number of bytes greater than or equal to the size of any RTOS
  *            ClockP object.
@@ -70,7 +80,20 @@ extern "C" {
  *  BIOS 7.x: 36
  *  FreeRTOS: 68
  */
+#ifdef __ZEPHYR__
+/* The kernel timer size and alignment depend on the Zephyr configuration. */
+typedef struct _ClockP_Obj {
+	struct k_timer timer;
+	ClockP_Fxn clock_fxn;
+	uintptr_t arg;
+	uint32_t timeout; /* in sys clock uptime ticks */
+	uint32_t period; /* in sys clock uptime ticks */
+	bool active;
+} ClockP_Obj;
+#define ClockP_STRUCT_SIZE (sizeof(ClockP_Obj))
+#else
 #define ClockP_STRUCT_SIZE (68)
+#endif
 
 /*!
  *  @brief    ClockP structure.
@@ -80,6 +103,10 @@ extern "C" {
  */
 typedef union ClockP_Struct
 {
+#ifdef __ZEPHYR__
+    /* The byte array provides the size. This member ensures alignment. */
+    ClockP_Obj obj;
+#endif
     uint32_t dummy; /*!< Align object */
     uint8_t data[ClockP_STRUCT_SIZE];
 } ClockP_Struct;
@@ -112,11 +139,6 @@ typedef enum
 typedef void *ClockP_Handle;
 
 #define ClockP_handle(x) ((ClockP_Handle)(x))
-
-/*!
- *  @brief  Prototype for a ClockP callback function.
- */
-typedef void (*ClockP_Fxn)(uintptr_t arg);
 
 /*!
  *  @brief    Basic ClockP Parameters
