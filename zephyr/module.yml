@@ -1,5 +1,7 @@
+name: hal_ti
 build:
-  cmake: .
+  cmake-ext: True
+  kconfig-ext: True
 package-managers:
   pip:
     requirement-files:

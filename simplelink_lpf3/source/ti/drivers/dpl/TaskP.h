@@ -75,7 +75,7 @@ extern "C" {
  *  @brief    Number of bytes for the default stack size of any RTOS Task object.
  *
  */
-#define TaskP_DEFAULT_STACK_SIZE (CONFIG_DYNAMIC_THREAD_STACK_SIZE)
+#define TaskP_DEFAULT_STACK_SIZE (512)
 
 /*!
  *  @brief    TaskP structure.

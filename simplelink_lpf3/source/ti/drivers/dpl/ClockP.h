@@ -61,13 +61,9 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-#include <zephyr/kernel.h>
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define ClockP_TICK_PERIOD (USEC_PER_SEC / CONFIG_SYS_CLOCK_TICKS_PER_SEC)
 
 /*!
  *  @brief  Prototype for a ClockP function.
@@ -80,11 +76,10 @@ typedef void (*ClockP_Fxn)(uintptr_t arg);
  *
  *  nortos:   32 (biggest of the HW-specific ClockP instance structs)
  *  SysBIOS:  36
- *  Zephyr:   Modified to match size of ClockP_Obj
+ *  Zephyr:   160 (the Zephyr ClockP object size depends on the kernel
+ *            configuration, this covers the largest one)
  */
-#define ClockP_STRUCT_SIZE   (sizeof(struct k_timer) + \
-	sizeof(ClockP_Fxn) + sizeof(uintptr_t) + \
-	sizeof(uint32_t) * 2) + sizeof(bool)
+#define ClockP_STRUCT_SIZE (160)
 
 /*!
  *  @brief    ClockP structure.
@@ -93,7 +88,7 @@ typedef void (*ClockP_Fxn)(uintptr_t arg);
  *  RTOS specific ClockP objects.
  */
 typedef union ClockP_Struct {
-    uint32_t dummy;  /*!< Align object */
+    uint64_t dummy;  /*!< Align object */
     char     data[ClockP_STRUCT_SIZE];
 } ClockP_Struct;
 
