@@ -74,4 +74,7 @@ if(CONFIG_HAS_CC13X2_CC26X2_SDK OR CONFIG_HAS_CC13X2X7_CC26X2X7_SDK)
   )
 
   zephyr_library_sources_ifdef(CONFIG_ADC_CC13XX_CC26XX ${TI_DEVICE_DIR}/driverlib/aux_adc.c)
+
+  # Required for AES crypto accelerator (AESWriteToKeyStore and AESReset are not in ROM)
+  zephyr_library_sources_ifdef(CONFIG_CRYPTO_CC13XX_CC26XX ${TI_DEVICE_DIR}/driverlib/aes.c)
 endif()
